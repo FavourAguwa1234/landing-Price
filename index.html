@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page Pricing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.4); }
+      70% { box-shadow: 0 0 0 12px rgba(96, 165, 250, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0); }
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .price-card {
+      animation: fadeInUp 0.6s ease-out forwards;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .price-card:hover {
+      transform: translateY(-5px);
+    }
+    .feature-item {
+      position: relative;
+      padding-left: 1.75rem;
+      transition: all 0.2s ease;
+    }
+    .feature-item:hover {
+      color: white;
+      transform: translateX(4px);
+    }
+    .feature-item::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #60a5fa;
+      font-weight: bold;
+    }
+    .popular-card {
+      position: relative;
+      border-width: 2px;
+      animation: pulseGlow 3s infinite;
+    }
+    .popular-badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      transform: rotate(3deg);
+    }
+    .preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(17, 24, 39, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(59, 130, 246, 0.3);
+      border-radius: 50%;
+      border-top-color: #3b82f6;
+      animation: spin 1s ease-in-out infinite;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-900 text-white">
+  <!-- Preloader -->
+  <div class="preloader">
+    <div class="spinner"></div>
+    <h2 class="text-xl font-semibold text-blue-400">Loading Plans...</h2>
+    <p class="text-gray-400 mt-2">Please wait while we prepare your options</p>
+  </div>
+
+  <!-- Main Content -->
+  <div class="min-h-screen flex items-center justify-center p-6 hidden" id="content">
+    <div class="grid md:grid-cols-3 gap-8 max-w-6xl w-full">
+
+      <!-- Basic -->
+      <div class="price-card bg-gray-800 rounded-2xl shadow-xl overflow-hidden border border-gray-700 hover:border-blue-400" style="opacity: 0; animation-delay: 0.1s;">
+        <div class="p-6">
+          <div class="flex items-center gap-2 mb-2">
+            <h2 class="text-2xl font-bold text-blue-400">Basic</h2>
+            <span class="text-xs bg-blue-900/30 text-blue-300 px-2 py-1 rounded-full">Starter</span>
+          </div>
+          <p class="text-3xl font-semibold text-white">₦50k<span class="text-lg text-gray-400"> – ₦80k</span></p>
+          <p class="text-sm text-gray-400 mt-1">Simple one-page solution</p>
+          
+          <ul class="mt-6 space-y-3 text-sm text-gray-300">
+            <li class="feature-item">3 simple page, 5–7 sections</li>
+            <li class="feature-item">Basic responsive design</li>
+            <li class="feature-item">Simple contact form</li>
+            <li class="feature-item">No integrations</li>
+            <li class="feature-item">Subdomain included</li>
+          </ul>
+          
+         
+        </div>
+      </div>
+
+      <!-- Advanced -->
+      <div class="price-card popular-card bg-gray-800 rounded-2xl shadow-2xl overflow-hidden border-2 border-blue-500" style="opacity: 0; animation-delay: 0.3s;">
+        <div class="popular-badge text-xs font-bold px-3 py-1 rounded-full shadow-md">POPULAR CHOICE</div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 mb-2">
+            <h2 class="text-2xl font-bold text-blue-400">Advanced</h2>
+            <span class="text-xs bg-blue-900/30 text-blue-300 px-2 py-1 rounded-full">Best Value</span>
+          </div>
+          <p class="text-3xl font-semibold text-white">₦90k<span class="text-lg text-gray-400"> – ₦120k</span></p>
+          <p class="text-sm text-gray-400 mt-1">Feature-rich landing page</p>
+          
+          <ul class="mt-6 space-y-3 text-sm text-gray-300">
+            <li class="feature-item">7–10 sections + animations</li>
+            <li class="feature-item">Premium UI/UX design</li>
+            <li class="feature-item">Contact & newsletter forms</li>
+            <li class="feature-item">Basic integrations</li>
+            <li class="feature-item">1 year custom domain</li>
+          </ul>
+          
+        
+        </div>
+      </div>
+
+      <!-- Complex -->
+      <div class="price-card bg-gray-800 rounded-2xl shadow-xl overflow-hidden border border-gray-700 hover:border-purple-400" style="opacity: 0; animation-delay: 0.5s;">
+        <div class="p-6">
+          <div class="flex items-center gap-2 mb-2">
+            <h2 class="text-2xl font-bold text-blue-400">Complex</h2>
+            <span class="text-xs bg-purple-900/30 text-purple-300 px-2 py-1 rounded-full">Premium</span>
+          </div>
+          <p class="text-3xl font-semibold text-white">₦120k<span class="text-lg text-gray-400">+</span></p>
+          <p class="text-sm text-gray-400 mt-1">Enterprise-grade solution</p>
+          
+          <ul class="mt-6 space-y-3 text-sm text-gray-300">
+            <li class="feature-item">Multiple pages & animations</li>
+            <li class="feature-item">Advanced UI + custom scripts</li>
+            <li class="feature-item">Multiple integrated forms</li>
+            <li class="feature-item">API & payment integrations</li>
+            <li class="feature-item">1 year custom domain</li>
+          </ul>
+          
+         
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Simulate loading time (2 seconds)
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        const preloader = document.querySelector('.preloader');
+        const content = document.getElementById('content');
+        
+        // Fade out preloader
+        preloader.style.opacity = '0';
+        
+        // Show content after preloader fades out
+        setTimeout(function() {
+          preloader.style.display = 'none';
+          content.classList.remove('hidden');
+          
+          // Trigger card animations
+          const cards = document.querySelectorAll('.price-card');
+          cards.forEach(card => {
+            card.style.opacity = '1';
+          });
+          
+          // Add interactive effects
+          const features = document.querySelectorAll('.feature-item');
+          features.forEach(feature => {
+            feature.addEventListener('mouseenter', () => {
+              feature.style.transform = 'translateX(6px)';
+            });
+            feature.addEventListener('mouseleave', () => {
+              feature.style.transform = 'translateX(0)';
+            });
+          });
+        }, 500); // Wait for fade out to complete
+      }, 2000); // Simulated loading time
+    });
+  </script>
+</body>
+</html>
